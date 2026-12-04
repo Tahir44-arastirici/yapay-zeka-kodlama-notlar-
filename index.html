@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ders Soru &amp; Çözüm Bankası — 1. Yarı Yıl derslerine ait örnek ve çalışma soruları">
+    <title>Ders Soru &amp; Çözüm Bankası</title>
+
+    <!-- Kod renklendirme (Prism). İnternet yoksa site yine çalışır, kodlar düz metin görünür. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ÜST BAŞLIK -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                </div>
+                <div>
+                    <h1>Ders Soru &amp; Çözüm Bankası</h1>
+                    <p class="brand-sub">1. Yarı Yıl · Örnek Sorular ve Çalışma Soruları</p>
+                </div>
+            </div>
+            <button id="theme-toggle" class="theme-btn" type="button" aria-label="Koyu / açık tema değiştir" title="Tema değiştir">
+                <svg id="icon-sun" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg id="icon-moon" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- DERS SEKMELERİ -->
+    <nav class="course-nav" aria-label="Ders seçimi">
+        <div class="container">
+            <div id="course-tabs" class="course-tabs" role="tablist"></div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- ARAÇ ÇUBUĞU: arama, kategori filtresi, aç/kapat -->
+        <section class="toolbar" aria-label="Araçlar">
+            <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Bu derste soru, şık veya açıklamada ara..." aria-label="Soru ara">
+                <button id="search-clear" class="search-clear" type="button" aria-label="Aramayı temizle" hidden>✕</button>
+            </div>
+
+            <div class="filter-tabs" role="tablist" aria-label="Kategori filtresi">
+                <button class="filter-tab is-active" type="button" role="tab" data-filter="all">Tümü <span class="tab-count" data-count="all"></span></button>
+                <button class="filter-tab" type="button" role="tab" data-filter="ornek">📖 Örnek Sorular <span class="tab-count" data-count="ornek"></span></button>
+                <button class="filter-tab" type="button" role="tab" data-filter="calisma">✏️ Çalışma Soruları <span class="tab-count" data-count="calisma"></span></button>
+            </div>
+
+            <div class="tool-actions">
+                <button id="open-all" class="ghost-btn" type="button">Tümünü Aç</button>
+                <button id="close-all" class="ghost-btn" type="button">Tümünü Kapat</button>
+            </div>
+        </section>
+
+        <!-- BİLGİ SATIRI -->
+        <div class="result-info">
+            <p id="course-description" class="course-description"></p>
+            <span id="question-counter" class="question-counter" aria-live="polite"></span>
+        </div>
+
+        <!-- SORU LİSTESİ -->
+        <div id="questions-container" class="questions-list"></div>
+
+        <!-- DOLU DURUM -->
+        <div id="load-more-wrap" class="load-more-wrap" hidden>
+            <button id="load-more" class="load-more-btn" type="button">Daha Fazla Göster</button>
+        </div>
+
+        <!-- BOŞ DURUM -->
+        <div id="empty-state" class="empty-state" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <h2>Soru bulunamadı</h2>
+            <p id="empty-message">Arama kriterlerinizi değiştirmeyi deneyin.</p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Ders Soru &amp; Çözüm Bankası · Sorular <code>data.js</code> dosyasındadır; Word belgeleri güncellendiğinde
+               <code>python gen_data.py</code> ile yeniden üretilebilir.</p>
+        </div>
+    </footer>
+
+    <!-- Kod renklendirme ve uygulama betikleri -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

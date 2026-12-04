@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Word kilit dosyalari (~$...)
+~$*
+
+# Gecici test betikleri
+dbg*.py
+dbg*.js
+extract_check.py
+
+# IDE / sistem
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
